@@ -1,4 +1,4 @@
-# Gianluca Monturano — academic website V3
+# Gianluca Monturano — academic website V4
 
 Static GitHub Pages site in English. No application server, framework, dependencies or build step are needed to view the committed site.
 
@@ -7,11 +7,11 @@ From the extracted repository folder:
 ```bash
 python -m http.server 8000
 ```
-Open http://localhost:8000. The V3 can also be opened locally via index.html; the local HTTP server is recommended for all features.
+Open http://localhost:8000. The V4 can also be opened locally via index.html; the local HTTP server is recommended for all features.
 
 ## Publications & computational lab
 - Research contains all 32 research records from the original Research page, including 11 A-class articles, one scientific-journal article, two working papers, five chapters and 13 submitted/ongoing papers.
-- All 11 A-class article cards have at least one genuine source figure URL. One FEEM working paper also has an authentic extracted figure. Remote figures are loaded asynchronously as cards approach the viewport; known URLs are tried sequentially, with verified local fallback for each A-class article. Publisher failures are shown explicitly. No synthetic charts.
+- All 11 A-class article cards have at least one genuine source figure URL. The original FEEM working-paper figure is retained in the assets, but working papers are now displayed as a plain list as requested. Remote figures are loaded asynchronously as cards approach the viewport; known URLs are tried sequentially, with verified local fallback for each A-class article. Publisher failures are shown explicitly. No synthetic charts.
 - Computational Lab contains all eight original repositories, their associated publications, methods, descriptions and repository links. Metadata from the public GitHub API is shown when accessible; currently six repositories respond publicly, while two return 404 (possibly private or renamed). No invented metrics.
 - `data/publications.json` is the canonical publication/repository catalog. Edit it, preserving a unique stable id for each paper, and run `python scripts/render_catalog.py` to update the static Home statistics, Research and Lab HTML. No browser build process is needed.
 - `python scripts/refresh_metadata.py` refreshes public GitHub snapshots and discovers figure URLs from publisher DOI pages. It retains previous metadata upon failures; it does not invent new publications or figures. The optional GitHub Actions workflow runs weekly on the default branch and can be dispatched manually on a branch. If publishing from a non-default branch, run it manually there. Review commits and verify Pages has deployed them.
@@ -25,3 +25,6 @@ Use your existing redesign branch, or a new branch if you need a separate previe
 
 ## V3 refinement
 The home page combines the full biography, profile photograph, contact details and academic links without the featured-paper cards or oversized headline. Research uses chronological year groups and a one-paper-per-row layout; the previously separate scientific-journal article is included under Journal articles. Book chapters and submitted/ongoing work are compact citation lists. Each publication title with a DOI or verified source is clickable. Computational Lab groups the original repository records by publication year, with a year selector, Repository/Paper links and the research toolkit in the header. Teaching uses light panels for current and previous courses. Existing URLs, figure fallbacks, data and workflow are preserved.
+
+## V4 refinement
+Compact heading typography and home statistics; unframed profile logos. Journal figures have larger display panels. Research and Lab year groups are expandable and have year filters; working papers, edited volumes and ongoing research are compact lists. Projects, teaching and service have consistent section panels. CV roles sit beside the PDF viewer and include the user-provided CAPP affiliation (no start date assumed). The pre-existing PDF and LaTeX source are unchanged.

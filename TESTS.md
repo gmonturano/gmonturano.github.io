@@ -12,3 +12,8 @@
 - Research: all 32 records, 8 with code, Protected Areas search 1; repository year selector: 2026 = 6, 2025 = 2; healthcare search = 1. Mobile navigation and outreach filters passed.
 - Browser tests used local route emulation and genuine publisher image fixtures as in V2; this is not a live GitHub Pages deployment.
 - No changes to the original CV/course assets, figure files or workflows.
+
+# Verification — V4
+- All nine content pages rendered at desktop 1440 × 900 and mobile 390 × 900; no overflow or JavaScript errors. Research category, code, year and text filtering; Lab year and text filtering; both year accordions; mobile navigation and outreach filters passed.
+- Link and fragment audit passed; 32 paper records, 11 journal figure panels and 8 repositories. Working papers have no figure panel, per request.
+- The PDF and LaTeX source, original assets, data and workflow files are preserved. Browser preview used local routes, not a live publication.
