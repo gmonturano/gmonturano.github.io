@@ -6,3 +6,9 @@
 - All local URLs and fragments resolved in an HTML parser. JavaScript syntax checked. Original CV assets, course assets, original media and build-cv.yml compared byte for byte with uploaded original archive.
 - GitHub metadata fetched publicly for six of eight repos; two original repository URLs return HTTP 404. Retained all eight.
 - Before deployment, verify reuse permissions for cached figures, check current academic affiliation and teaching year against original CV/course records, and review the new maintenance workflow. No GitHub deployment was performed.
+
+# Verification — V3
+- Repeated Chromium desktop (1440 × 900) and mobile (390 × 900) checks on all nine content pages: no horizontal overflow, broken displayed images or JavaScript page errors.
+- Research: all 32 records, 8 with code, Protected Areas search 1; repository year selector: 2026 = 6, 2025 = 2; healthcare search = 1. Mobile navigation and outreach filters passed.
+- Browser tests used local route emulation and genuine publisher image fixtures as in V2; this is not a live GitHub Pages deployment.
+- No changes to the original CV/course assets, figure files or workflows.
