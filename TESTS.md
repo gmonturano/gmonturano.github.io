@@ -1,0 +1,8 @@
+# Verification — V2
+- Chromium 151 headless / Playwright rendered all nine public content pages at 1440 × 900 and 390 × 900. Screenshots inspected; headline spacing and dark mobile menu contrast corrected, then rerendered. No horizontal overflow or JavaScript page errors in the automated checks.
+- Local HTTP route emulation served the actual site files to Chromium. Remote publisher images were fetched independently from their real URLs and used as test fixtures; the offline variant blocked every external request and verified 11/11 Class A fallback images plus the FEEM working paper figure.
+- Research filter: all 32 records; with code 8; search “Protected Areas” 1. Lab search “healthcare” 1. Mobile navigation opens correctly.
+- Outreach: 45 events total, 9 events for 2026; the Leaflet map markers and list work. Basemap tiles were blocked in the test, not verified live, and a visible fallback message was added.
+- All local URLs and fragments resolved in an HTML parser. JavaScript syntax checked. Original CV assets, course assets, original media and build-cv.yml compared byte for byte with uploaded original archive.
+- GitHub metadata fetched publicly for six of eight repos; two original repository URLs return HTTP 404. Retained all eight.
+- Before deployment, verify reuse permissions for cached figures, check current academic affiliation and teaching year against original CV/course records, and review the new maintenance workflow. No GitHub deployment was performed.

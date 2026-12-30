@@ -1,230 +1,24 @@
-# Gianluca Monturano — Academic Website
+# Gianluca Monturano — academic website V2
 
-Personal academic website of **Gianluca Monturano**, quantitative economist and data scientist.
+Static GitHub Pages site in English. No application server, framework, dependencies or build step are needed to view the committed site.
 
-The website is built as a static GitHub Pages site using plain HTML, CSS and JavaScript. It presents academic roles, research outputs, teaching activity, software material, dissemination events and the full curriculum vitae.
-
-The site can be reached at this link: https://gmonturano.github.io/
-
-## Website structure
-
-The repository contains the main pages of the academic website:
-
-```text
-index.html             Home page and academic presentation
-research.html          Publications, submitted papers, projects, grants and service
-software.html          Code, statistical workflows and software material
-teaching.html          Teaching, lectures and invited seminars
-dissemination.html     Conferences, workshops and dissemination map
-cv.html                Academic CV page with embedded PDF
-styles.css             Main stylesheet
-script.js              JavaScript utilities
-assets/                Images, icons and static files
-cv/                    LaTeX CV source and generated PDF
+## Preview
+From the extracted repository folder:
+```bash
+python -m http.server 8000
 ```
+Open http://localhost:8000. The V2 can also be opened locally via index.html; the local HTTP server is recommended for all features.
 
-## Home page
+## Publication gallery & computational lab
+- Research contains all 32 research records from the original Research page, including 11 A-class articles, one scientific-journal article, two working papers, five chapters and 13 submitted/ongoing papers.
+- All 11 A-class article cards have at least one genuine source figure URL. One FEEM working paper also has an authentic extracted figure. Remote figures are loaded asynchronously as cards approach the viewport; known URLs are tried sequentially, with verified local fallback for each A-class article. Publisher failures are shown explicitly. No synthetic charts.
+- Computational Lab contains all eight original repositories, their associated publications, methods, descriptions and documentation links. Metadata from the public GitHub API is shown when accessible; currently six repositories respond publicly, while two return 404 (possibly private or renamed). No invented metrics.
+- `data/publications.json` is the canonical publication/repository catalog. Edit it, preserving a unique stable id for each paper, and run `python scripts/render_catalog.py` to update the static Home, Research and Lab HTML. No browser build process is needed.
+- `python scripts/refresh_metadata.py` refreshes public GitHub snapshots and discovers figure URLs from publisher DOI pages. It retains previous metadata upon failures; it does not invent new publications or figures. The optional GitHub Actions workflow runs weekly on the default branch and can be dispatched manually on a branch. If publishing from a non-default branch, run it manually there. Review commits and verify Pages has deployed them.
+- See FIGURE-SOURCES.md for source details and rights checks.
 
-The home page contains a concise academic presentation with:
+## URLs and preservation
+All original HTML page URLs remain, including software.html (now Computational Lab), dissemination.html (Outreach), and the course URL. Old Research section fragments link to their new Projects / Service pages. CV PDF, LaTeX source, existing build-cv.yml workflow, teaching PDFs, R scripts, and original assets are retained unchanged. Existing dates and academic information are retained rather than guessed. Map filters remain available even if Leaflet fails to load.
 
-```text
-profile photo
-academic and professional profile icons
-institutional email contacts
-current roles
-research profile
-main programming tools
-```
-
-The profile icons use local files stored in:
-
-```text
-assets/icons/
-```
-
-The profile photo is stored in:
-
-```text
-assets/rofile-photo.sv.jpg
-```
-
-## Research page
-
-The research page includes:
-
-```text
-peer-reviewed articles
-submitted and ongoing papers
-book chapters
-working papers
-grants and awards
-research projects
-formal research appointments
-conference organization and organized sessions
-editorial activity
-scientific dissemination
-review activity
-```
-
-Journal names for published and ongoing papers are styled separately from paper titles. Project and dissemination links are embedded directly in the text.
-
-## Teaching page
-
-The teaching page reports:
-
-```text
-PhD teaching
-undergraduate and graduate courses
-tutoring activities
-teaching assistance and tutorials
-lectures and invited speaking
-```
-
-The page uses a wider text layout with a sticky index for easier navigation.
-
-## Dissemination page
-
-The dissemination page presents conferences, seminars and workshops through:
-
-```text
-interactive map
-year filter
-type filter
-event list
-summary statistics
-```
-
-The map uses a satellite basemap with place labels and highlights academic dissemination activities by location and type.
-
-## Software page
-
-The software page documents research-related technical material, including:
-
-```text
-GitHub repositories
-R routines for statistical analysis
-Python workflows for data science
-LaTeX templates
-Markdown and Quarto material
-replication code and reproducible workflows
-```
-
-GitHub is presented as the central hub for code, replication material, templates and research workflows.
-
-## CV page
-
-The CV page contains:
-
-```text
-current roles
-previous roles and education
-other academic roles
-academic profiles
-embedded full CV PDF
-```
-
-The full CV is generated from the LaTeX source stored in:
-
-```text
-cv/
-```
-
-The generated PDF is expected at:
-
-```text
-cv/main.pdf
-```
-
-and is embedded directly in `cv.html`.
-
-## Icons
-
-Academic and professional icons are stored locally in:
-
-```text
-assets/icons/
-```
-
-The website uses local icon files for:
-
-```text
-LinkedIn
-Microsoft Teams
-Google Scholar
-GitHub
-ResearchGate
-ORCID
-Scopus
-X
-arXiv
-SSRN
-R
-Python
-LaTeX
-Markdown
-Quarto
-```
-
-Using local icons avoids external dependencies and keeps the website stable on GitHub Pages.
-
-## CV generation
-
-The CV is written in LaTeX and stored in the `cv/` folder.
-
-A GitHub Actions workflow can compile the LaTeX source and generate:
-
-```text
-cv/main.pdf
-```
-
-The PDF is then shown directly on the CV page through an embedded viewer.
-
-## GitHub Pages deployment
-
-To publish the website:
-
-1. Open the repository on GitHub.
-2. Go to **Settings**.
-3. Open **Pages**.
-4. Select **Deploy from branch**.
-5. Choose branch `main`.
-6. Choose folder `/root`.
-7. Save.
-
-The website will be available through GitHub Pages after the deployment finishes.
-
-## Updating the website
-
-To update the site:
-
-```text
-edit the relevant HTML file
-commit the change
-wait for GitHub Pages deployment
-refresh the website
-```
-
-For visual changes, edit:
-
-```text
-styles.css
-```
-
-For profile icons or images, update files in:
-
-```text
-assets/icons/
-assets/
-```
-
-For the full CV, update the LaTeX source in:
-
-```text
-cv/
-```
-
-and let the workflow regenerate the PDF.
-
-## Notes
-
-This repository is designed for a clean academic website with a quantitative-economics style: minimal layout, local assets, reproducible CV generation, and separate pages for research, teaching, software, dissemination and curriculum vitae.
+## Deploy safely
+Use a new branch, e.g. redesign-v2-final. Extract this ZIP and copy its contents into the repository root, not the containing folder. Include hidden .github and data, assets, scripts directories. Commit all files, verify the preview, then switch Settings → Pages to that branch / (root) only when satisfied. Keep the existing branch as rollback. Nothing has been published by ChatGPT.

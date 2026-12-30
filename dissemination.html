@@ -1,219 +1,13 @@
-
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dissemination | Gianluca Monturano</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-  <style>
-    main.dissemination-page {
-      max-width: 1500px !important;
-      width: calc(100vw - 96px) !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-
-    .dissemination-hero {
-      margin-bottom: 18px;
-    }
-
-    .dissemination-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 390px;
-      gap: 28px;
-      align-items: start;
-      width: 100%;
-    }
-
-    #map {
-      width: 100%;
-      height: 760px;
-      border: 1px solid var(--rule);
-      background: #f5f5f5;
-      z-index: 1;
-    }
-
-    .map-panel {
-      width: 390px;
-      border: 1px solid var(--rule);
-      background: #fafafa;
-      padding: 12px;
-    }
-
-    .filters {
-      display: grid;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .filters label {
-      font-size: .82rem;
-      font-weight: 700;
-      color: #111;
-    }
-
-    .filters select {
-      width: 100%;
-      padding: 7px 8px;
-      border: 1px solid var(--rule);
-      background: white;
-      font: inherit;
-      font-size: .9rem;
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 14px;
-      font-size: .82rem;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot.int { background: #b00020; }
-    .dot.nat { background: #0057d9; }
-    .dot.work { background: #d97706; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stat {
-      border: 1px solid var(--rule);
-      background: white;
-      padding: 9px;
-      text-align: center;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.25rem;
-      color: #111;
-    }
-
-    .stat span {
-      font-size: .78rem;
-      color: var(--muted);
-    }
-
-    .event-list {
-      max-height: 390px;
-      overflow-y: auto;
-      border-top: 1px solid var(--rule);
-      padding-top: 8px;
-    }
-
-    .event-card {
-      padding: 9px 0;
-      border-bottom: 1px solid var(--rule);
-      cursor: pointer;
-    }
-
-    .event-card:hover .event-title {
-      text-decoration: underline;
-    }
-
-    .event-meta {
-      font-size: .78rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .event-title {
-      font-weight: 700;
-      color: #111;
-      margin-top: 2px;
-    }
-
-    .event-paper {
-      font-size: .86rem;
-      margin-top: 3px;
-    }
-
-    .popup-title {
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .popup-paper {
-      font-size: .9rem;
-    }
-
-    @media (max-width: 900px) {
-      main.dissemination-page {
-        width: calc(100vw - 36px) !important;
-      }
-
-      .dissemination-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      #map {
-        height: 520px;
-      }
-
-      .map-panel {
-        width: 100%;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-<header class="topbar">
-  <div class="wrap">
-    <div class="nav">
-      <a class="name" href="index.html">Gianluca Monturano, PhD</a>
-
-      <nav class="menu" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="research.html">Research</a>
-        <a href="software.html">Software</a>
-        <a href="teaching.html">Teaching</a>
-        <a class="active" href="dissemination.html">Dissemination</a>
-        <a href="cv.html">CV</a>
-      </nav>
-    </div>
-  </div>
-</header>
-
-<main class="wrap page dissemination-page">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Gianluca Monturano — economics, empirical research and computational methods."><title>Outreach | Gianluca Monturano</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body class="page-dissemination"><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="frame nav-inner"><a class="wordmark" href="index.html"><span class="mark">gm<span>.</span></span><span class="brand-name">Gianluca<br>Monturano</span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu <span>+</span></button><nav id="primary-nav" aria-label="Primary navigation"><a href="index.html">About</a><a href="research.html">Research</a><a href="software.html">Computational Lab</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="dissemination.html" aria-current="page">Outreach</a><a href="service.html">Service</a><a href="cv.html">CV</a></nav></div></header><main id="content"><div class="frame page-intro "><h1>Outreach<span>.</span></h1><p>Conferences, invited seminars and scientific workshops by year and location.</p></div><div class="frame content-layout">
 
   <section class="dissemination-hero">
-    <h1>Dissemination and conferences</h1>
-    <p class="position">
-      Conference presentations, invited seminars and scientific
-      workshops by year and location.
-    </p>
+    
+    
   </section>
 
   <div class="dissemination-grid">
 
-    <div id="map" aria-label="Map of dissemination activities"></div>
+    <div id="map" aria-label="Map of dissemination activities"><p class="map-fallback">Map loading…</p></div>
 
     <aside class="map-panel">
 
@@ -268,18 +62,7 @@
 
     </aside>
   </div>
-</main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <span>© Gianluca Monturano</span>
-    <span>Dissemination</span>
-  </div>
-</footer>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<script>
+</div></main><footer><div class="frame footer-inner"><a class="wordmark" href="index.html"><span class="mark">gm<span>.</span></span> Gianluca Monturano</a><div><a href="mailto:gianluca.monturano@unipegaso.it">Contact</a><a href="https://github.com/gmonturano">GitHub ↗</a><a href="cv.html">CV ↗</a></div><small>© Gianluca Monturano</small></div></footer><script src="script.js" defer></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 /*
  Event format:
  [
@@ -874,21 +657,24 @@ const events = eventData.map(d => ({
 }));
 
 const colors = {
-  "International conference": "#b00020",
-  "National conference": "#0057d9",
-  "Workshop / invited seminar": "#d97706"
+  "International conference": "#244be8",
+  "National conference": "#e88229",
+  "Workshop / invited seminar": "#408d67"
 };
 
 // ======================================================
 // MAP INITIALISATION
 // ======================================================
 
-const map = L.map("map", {
+const map = window.L ? L.map("map", {
   scrollWheelZoom: false
-}).setView([43.7, 11.5], 4);
+}).setView([43.7, 11.5], 4) : null;
+if (!map) document.getElementById("map").innerHTML="<p class=map-fallback>Interactive map unavailable. The complete event list and filters remain usable.</p>";
+else document.querySelector(".map-fallback")?.remove();
+if (map) {
 
 // Satellite imagery
-L.tileLayer(
+const tiles = L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   {
     maxZoom: 19,
@@ -896,6 +682,8 @@ L.tileLayer(
   }
 ).addTo(map);
 
+tiles.on("tileerror",()=>{const el=document.getElementById("map");if(!el.querySelector(".map-tile-warning")){const note=document.createElement("div");note.className="map-tile-warning";note.textContent="Basemap unavailable. Event markers and list remain active.";el.append(note)}});
+tiles.on("tileload",()=>document.querySelector(".map-tile-warning")?.remove());
 // Geographic labels
 L.tileLayer(
   "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
@@ -905,6 +693,7 @@ L.tileLayer(
   }
 ).addTo(map);
 
+}
 let markers = [];
 
 function markerIcon(type) {
@@ -928,7 +717,7 @@ function markerIcon(type) {
 }
 
 function clearMarkers() {
-  markers.forEach(marker => map.removeLayer(marker));
+  if (map) markers.forEach(marker => map.removeLayer(marker));
   markers = [];
 }
 
@@ -959,7 +748,7 @@ function render() {
 
   const bounds = [];
 
-  filtered.forEach((event, index) => {
+  if (map) filtered.forEach((event, index) => {
     const marker = L.marker(
       [event.lat, event.lon],
       { icon: markerIcon(event.type) }
@@ -994,7 +783,7 @@ function render() {
     bounds.push([event.lat, event.lon]);
   });
 
-  if (bounds.length > 0) {
+  if (map && bounds.length > 0) {
     map.fitBounds(bounds, {
       padding: [30, 30],
       maxZoom: 6
@@ -1038,6 +827,7 @@ function render() {
       const index = Number(card.dataset.i);
       const event = filtered[index];
 
+      if (!map) return;
       map.setView([event.lat, event.lon], 7);
       markers[index].openPopup();
     });
@@ -1052,6 +842,4 @@ document.getElementById("typeFilter")
 
 render();
 
-</script>
-</body>
-</html>
+</script></body></html>
