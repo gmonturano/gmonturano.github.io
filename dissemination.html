@@ -5,7 +5,7 @@
 </section>
 <div class="dissemination-grid">
 <div aria-label="Map of dissemination activities" id="map"><p class="map-fallback">Map loading…</p></div>
-<aside class="map-panel">
+<aside class="map-panel" id="conference-organization" style="scroll-margin-top:100px">
 <div class="filters">
 <label for="yearFilter">Year</label>
 <select id="yearFilter">
@@ -55,15 +55,7 @@
 <div class="event-list" id="eventList"></div>
 </aside>
 </div>
-<section class="highlight-section content-panel"><h2 id="conference-organization">Conference organization and organized sessions</h2>
-<ul class="pubs"><li><strong>2027 (scheduled).</strong> Member of the Local Organising Committee of the FRES-FEEM Conference, <em>Una, sola, indivisibile? Le tante Italie tra disuguaglianze territoriali, resilienza e politiche place-based</em>, FEEM, Milan, 26 January 2027. Scheduled chair of the session <em>The Geography of Inequality: Evidence and Policy</em> (tentative programme).</li>
-<li><strong>2026.</strong> Co-organizer and co-chair of the organized session <em>“Shocks and Inequalities in the Energy Transition: New Econometric Evidence Across Markets, Regions and Countries”</em>, 67th Annual Scientific Meeting of the Italian Economic Association (SIE), University of Cagliari, 22–24 October 2026.</li>
-<li><strong>2025.</strong> Member of the <strong>Scientific Committee</strong> of the XXXVIII Conference of the Italian Society of Public Economics (SIEP), <em>“Politica fiscale, rappresentanza e partecipazione politica”</em>, Department of Economics, University of Modena and Reggio Emilia, Modena, 10–11 September 2026.</li>
-<li><strong>2025.</strong> Member of the local organizing committee of the XXIII Scientific Meeting of the Italian Society of Transport and Logistics Economics (SIET), <em>“Resilience, Innovation and Behaviour Change in Transport”</em>.</li>
-<li><strong>2023.</strong> Collaboration with the Local Scientific Committee for the preparation of the Call for Papers of the XX International Conference in Commemoration of Professor Marco Biagi, <em>“The Green Transition and the Quality of Work: Linkages, Implications and Perspectives”</em>, Marco Biagi Foundation, University of Modena and Reggio Emilia, 16–17 March 2023.</li>
-<li><strong>2022.</strong> Collaboration with the Local Scientific Committee for the organization of the 19th International Conference in Commemoration of Professor Marco Biagi, <em>“Work Beyond the Pandemic: Towards a Human-Centered Recovery”</em>, Marco Biagi Foundation, University of Modena and Reggio Emilia, 16–17 May 2022.</li>
-</ul>
-</section></div></main><footer><div class="frame footer-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span> Gianluca Monturano, PhD</a><div><a href="mailto:gianluca.monturano@unipegaso.it">Contact</a><a href="https://github.com/gmonturano">GitHub ↗</a><a href="cv.html">CV ↗</a></div><small>© Gianluca Monturano</small></div></footer><script defer="" src="script.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+</div></main><footer><div class="frame footer-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span> Gianluca Monturano, PhD</a><div><a href="mailto:gianluca.monturano@unipegaso.it">Contact</a><a href="https://github.com/gmonturano">GitHub ↗</a><a href="cv.html">CV ↗</a></div><small>© Gianluca Monturano</small></div></footer><script defer="" src="script.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 /*
  Event format:
  [
@@ -81,6 +73,7 @@
 
 const eventData = [
   // Organized conferences (map and annual filters)
+  [2025, "Conference organization", "", "", null, null, "", "XXIII Scientific Meeting of the Italian Society of Transport and Logistics Economics (SIET)", "Member of the local organizing committee: Resilience, Innovation and Behaviour Change in Transport. Year as previously listed; event date and location to be confirmed."],
   [2027, "Conference organization", "Milan", "Italy", 45.4642, 9.19, "FEEM", "FRES-FEEM Conference — Una, sola, indivisibile?", "Scheduled: local organising committee and tentative session chair, The Geography of Inequality: Evidence and Policy, 26 January 2027"],
   [2026, "Conference organization", "Cagliari", "Italy", 39.2238, 9.1217, "University of Cagliari", "67th Annual Scientific Meeting of the Italian Economic Association (SIE)", "Co-organizer and co-chair: Shocks and Inequalities in the Energy Transition: New Econometric Evidence Across Markets, Regions and Countries, 22–24 October 2026"],
   [2026, "Conference organization", "Modena", "Italy", 44.6471, 10.9252, "University of Modena and Reggio Emilia", "XXXVIII Conference of the Italian Society of Public Economics (SIEP)", "Scientific Committee: Politica fiscale, rappresentanza e partecipazione politica, 10–11 September 2026"],
@@ -758,6 +751,7 @@ function render() {
   const bounds = [];
 
   if (map) filtered.forEach((event, index) => {
+    if (!Number.isFinite(event.lat) || !Number.isFinite(event.lon)) return;
     const marker = L.marker(
       [event.lat, event.lon],
       { icon: markerIcon(event.type), zIndexOffset: event.type === "Conference organization" ? 1000 : 0 }
@@ -788,7 +782,7 @@ function render() {
     `);
 
     marker.addTo(map);
-    markers.push(marker);
+    markers[index] = marker;
     bounds.push([event.lat, event.lon]);
   });
 
@@ -803,10 +797,10 @@ function render() {
     filtered.length;
 
   document.getElementById("cityCount").textContent =
-    new Set(filtered.map(event => event.city)).size;
+    new Set(filtered.map(event => event.city).filter(Boolean)).size;
 
   document.getElementById("countryCount").textContent =
-    new Set(filtered.map(event => event.country)).size;
+    new Set(filtered.map(event => event.country).filter(Boolean)).size;
 
   const list = document.getElementById("eventList");
 
@@ -816,8 +810,7 @@ function render() {
       <div class="event-meta">
         ${event.year} ·
         ${escapeHtml(event.type)} ·
-        ${escapeHtml(event.city)},
-        ${escapeHtml(event.country)}
+        ${event.city ? escapeHtml(event.city) + ", " + escapeHtml(event.country) : "Location to be confirmed"}
       </div>
 
       <div class="event-title">
@@ -836,7 +829,7 @@ function render() {
       const index = Number(card.dataset.i);
       const event = filtered[index];
 
-      if (!map) return;
+      if (!map || !markers[index]) return;
       map.setView([event.lat, event.lon], 7);
       markers[index].openPopup();
     });
@@ -849,6 +842,7 @@ document.getElementById("yearFilter")
 document.getElementById("typeFilter")
   .addEventListener("change", render);
 
+if (location.hash === "#conference-organization") document.getElementById("typeFilter").value = "Conference organization";
 render();
 
 </script></body></html>
