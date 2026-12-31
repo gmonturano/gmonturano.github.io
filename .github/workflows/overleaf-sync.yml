@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/overleaf-sync.yml']
 
 permissions:
   contents: read
@@ -23,47 +26,49 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: redesign-v2
-      - name: Integrate conference organization in Outreach
+      - name: Apply academic website refinements
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re, json
-          p = Path('dissemination.html')
-          html = p.read_text(encoding='utf-8')
-          marker = '// Organized conferences (map and annual filters)'
-          if marker not in html:
-              def replace(old, new):
-                  global html
-                  if old not in html:
-                      raise ValueError('Missing expected Outreach markup: ' + old[:80])
-                  html = html.replace(old, new, 1)
-              records = [
-                  [2027, 'Conference organization', 'Milan', 'Italy', 45.4642, 9.19, 'FEEM', 'FRES-FEEM Conference — Una, sola, indivisibile?', 'Scheduled: local organising committee and tentative session chair, The Geography of Inequality: Evidence and Policy, 26 January 2027'],
-                  [2026, 'Conference organization', 'Cagliari', 'Italy', 39.2238, 9.1217, 'University of Cagliari', '67th Annual Scientific Meeting of the Italian Economic Association (SIE)', 'Co-organizer and co-chair: Shocks and Inequalities in the Energy Transition: New Econometric Evidence Across Markets, Regions and Countries, 22–24 October 2026'],
-                  [2026, 'Conference organization', 'Modena', 'Italy', 44.6471, 10.9252, 'University of Modena and Reggio Emilia', 'XXXVIII Conference of the Italian Society of Public Economics (SIEP)', 'Scientific Committee: Politica fiscale, rappresentanza e partecipazione politica, 10–11 September 2026'],
-                  [2023, 'Conference organization', 'Modena', 'Italy', 44.6471, 10.9252, 'Marco Biagi Foundation', 'XX International Conference in Commemoration of Professor Marco Biagi', 'Collaboration with Local Scientific Committee on Call for Papers: The Green Transition and the Quality of Work, 16–17 March 2023'],
-                  [2022, 'Conference organization', 'Modena', 'Italy', 44.6471, 10.9252, 'Marco Biagi Foundation', '19th International Conference in Commemoration of Professor Marco Biagi', 'Collaboration with Local Scientific Committee: Work Beyond the Pandemic, 16–17 May 2022'],
-              ]
-              replace('const eventData = [', 'const eventData = [\n  ' + marker + '\n  ' + ',\n  '.join(json.dumps(r, ensure_ascii=False) for r in records) + ',\n')
-              replace('<option value="all">All years</option>', '<option value="all">All years</option>\n<option value="2027">2027</option>')
-              replace('<option value="all">All types</option>', '<option value="all">All types</option>\n<option value="Conference organization">Conference organization</option>')
-              replace('<div class="legend">', '<div class="legend">\n<span class="legend-item"><span class="dot" style="background:#a12743"></span> Organization</span>')
-              replace('"Workshop / invited seminar": "#408d67"', '"Workshop / invited seminar": "#408d67",\n  "Conference organization": "#a12743"')
-              replace('paper: d[8]\n}));', 'paper: d[8]\n})).sort((a,b) => b.year-a.year);')
-              replace('{ icon: markerIcon(event.type) }','{ icon: markerIcon(event.type), zIndexOffset: event.type === "Conference organization" ? 1000 : 0 }')
-              replace('<strong>Presentation:</strong>', '<strong>${event.type === "Conference organization" ? "Role:" : "Presentation:"}</strong>')
-              p.write_text(html, encoding='utf-8')
+          import re
+          research = Path('research.html')
+          outreach = Path('dissemination.html')
+          r = research.read_text(encoding='utf-8')
+          o = outreach.read_text(encoding='utf-8')
+          review = re.search(r'<section[^>]*id="review-activity"[^>]*>.*?</section>', r, re.S)
+          if review:
+              block = review.group(0).replace('<h2>Review activity</h2>', '<h2>Service</h2><h3>Peer review activity</h3>')
+              if 'Turistica' not in block:
+                  block = block.replace('</p></section>', '; Turistica.</p></section>').replace('Sciences.;', 'Sciences;')
+              if 'id="review-activity"' not in o:
+                  target = '</aside>\n</div>\n</div></main>'
+                  assert target in o, 'Cannot find Outreach insertion point'
+                  o = o.replace(target, '</aside>\n</div>\n' + block + '\n</div></main>', 1)
+              r = r[:review.start()] + r[review.end():]
+              r = r.replace('<p><a href="research.html#review-activity">Review activity ↗</a></p>', '')
+          o = o.replace('[2025, "Conference organization", "", "", null, null, "", "XXIII Scientific Meeting', '[2025, "Conference organization", "Monopoli", "Italy", 40.9525, 17.2986, "Monopoli", "XXIII Scientific Meeting')
+          o = o.replace('Year as previously listed; event date and location to be confirmed.', 'Year as previously listed; Monopoli, Italy.')
+          research.write_text(r, encoding='utf-8')
+          outreach.write_text(o, encoding='utf-8')
+          p = Path('teaching.html')
+          h = p.read_text(encoding='utf-8')
+          h = h.replace('<h2>Courses</h2>', '<h2 style="font-size:clamp(25px,3vw,34px);color:#a12743;font-weight:750">Courses</h2>')
+          p.write_text(h, encoding='utf-8')
           for p in Path('.').glob('*.html'):
               if p.name == 'service.html':
                   continue
-              before = p.read_text(encoding='utf-8')
-              after = re.sub(r'<a\b[^>]*\bhref=["\x27]service\.html["\x27][^>]*>\s*Service\s*</a>', '', before, flags=re.I)
-              after = after.replace('service.html#conference-organization', 'dissemination.html#conference-organization').replace('service.html#review-activity', 'research.html#review-activity').replace('service.html#scientific-dissemination', 'research.html#scientific-dissemination')
-              if before != after:
-                  p.write_text(after, encoding='utf-8')
-          # Keep the old URL functional without maintaining a separate Service page.
+              h = p.read_text(encoding='utf-8').replace('research.html#review-activity', 'dissemination.html#review-activity').replace('service.html#review-activity', 'dissemination.html#review-activity')
+              p.write_text(h, encoding='utf-8')
           p = Path('service.html')
-          p.write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Academic activities</title><script>location.replace(location.hash === '#review-activity' || location.hash === '#scientific-dissemination' ? 'research.html'+location.hash : 'dissemination.html#conference-organization');</script></head><body><p><a href="dissemination.html#conference-organization">Conference organization</a> · <a href="research.html#review-activity">Review activity</a></p></body></html>\n''', encoding='utf-8')
+          p.write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Academic activities</title><script>location.replace(location.hash === '#scientific-dissemination' ? 'research.html'+location.hash : 'dissemination.html'+(location.hash === '#review-activity' ? location.hash : '#conference-organization'));</script></head><body><p><a href="dissemination.html#conference-organization">Conference organization</a> · <a href="dissemination.html#review-activity">Service</a></p></body></html>\n''', encoding='utf-8')
+          rev = Path('cv/overleaf-revision.txt')
+          if rev.exists():
+              version = rev.read_text().strip()[:12]
+              for name in ('index.html','cv.html'):
+                  p = Path(name)
+                  h = p.read_text(encoding='utf-8')
+                  h = re.sub(r'cv/main\.pdf(?:\?v=[a-f0-9]+)?', 'cv/main.pdf?v=' + version, h)
+                  p.write_text(h, encoding='utf-8')
           PY
       - name: Commit website changes
         id: commit
@@ -74,7 +79,7 @@ jobs:
           else
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Integrate organized conferences into Outreach and retire Service'
+            git commit -m 'Refine Outreach service, Courses and CV links'
             git push origin HEAD:redesign-v2
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
@@ -101,7 +106,7 @@ jobs:
           git -c credential.helper='!f() { echo username=git; echo "password=$OVERLEAF_TOKEN"; }; f' clone --depth 1 https://git@git.overleaf.com/636fb50e80966371f7f35657 "$RUNNER_TEMP/overleaf-cv"
           revision=$(git -C "$RUNNER_TEMP/overleaf-cv" rev-parse HEAD)
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
-          if [ -f cv/overleaf-revision.txt ] && [ -s cv/main.pdf ] && [ "$(cat cv/overleaf-revision.txt)" = "$revision" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f cv/overleaf-revision.txt ] && [ -s cv/main.pdf ] && [ "$(cat cv/overleaf-revision.txt)" = "$revision" ]; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
@@ -150,14 +155,28 @@ jobs:
           printf '%s\n' "$REVISION" > cv/overleaf-revision.txt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add cv/main.pdf cv/overleaf-revision.txt
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          version = os.environ['REVISION'][:12]
+          for name in ('index.html','cv.html'):
+              p = Path(name)
+              h = p.read_text(encoding='utf-8')
+              h = re.sub(r'cv/main\.pdf(?:\?v=[a-f0-9]+)?', 'cv/main.pdf?v=' + version,h)
+              p.write_text(h, encoding='utf-8')
+          PY
+          git add cv/main.pdf cv/overleaf-revision.txt index.html cv.html
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git commit -m 'Sync English CV from Overleaf'
           git push origin HEAD:redesign-v2
           echo 'changed=true' >> "$GITHUB_OUTPUT"
 
   rebuild-pages:
     needs: [update-site, sync-cv]
-    if: always() && needs.update-site.result == 'success' && (needs.update-site.outputs.changed == 'true' || needs.sync-cv.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+    if: always() && needs.update-site.result == 'success' && (needs.update-site.outputs.changed == 'true' || needs.sync-cv.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-latest
     permissions:
       pages: write
