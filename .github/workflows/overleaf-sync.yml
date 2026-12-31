@@ -1,69 +1,168 @@
-
-name: Sync English CV from Overleaf
+name: Sync English CV and academic website
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: overleaf-cv-sync
   cancel-in-progress: false
 
 jobs:
-  sync-cv:
+  update-site:
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - name: Checkout academic website
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: redesign-v2
+      - name: Integrate conference organization in Outreach
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, json
+          p = Path('dissemination.html')
+          html = p.read_text(encoding='utf-8')
+          marker = '// Organized conferences (map and annual filters)'
+          if marker not in html:
+              def replace(old, new):
+                  global html
+                  if old not in html:
+                      raise ValueError('Missing expected Outreach markup: ' + old[:80])
+                  html = html.replace(old, new, 1)
+              records = [
+                  [2027, 'Conference organization', 'Milan', 'Italy', 45.4642, 9.19, 'FEEM', 'FRES-FEEM Conference — Una, sola, indivisibile?', 'Scheduled: local organising committee and tentative session chair, The Geography of Inequality: Evidence and Policy, 26 January 2027'],
+                  [2026, 'Conference organization', 'Cagliari', 'Italy', 39.2238, 9.1217, 'University of Cagliari', '67th Annual Scientific Meeting of the Italian Economic Association (SIE)', 'Co-organizer and co-chair: Shocks and Inequalities in the Energy Transition: New Econometric Evidence Across Markets, Regions and Countries, 22–24 October 2026'],
+                  [2026, 'Conference organization', 'Modena', 'Italy', 44.6471, 10.9252, 'University of Modena and Reggio Emilia', 'XXXVIII Conference of the Italian Society of Public Economics (SIEP)', 'Scientific Committee: Politica fiscale, rappresentanza e partecipazione politica, 10–11 September 2026'],
+                  [2023, 'Conference organization', 'Modena', 'Italy', 44.6471, 10.9252, 'Marco Biagi Foundation', 'XX International Conference in Commemoration of Professor Marco Biagi', 'Collaboration with Local Scientific Committee on Call for Papers: The Green Transition and the Quality of Work, 16–17 March 2023'],
+                  [2022, 'Conference organization', 'Modena', 'Italy', 44.6471, 10.9252, 'Marco Biagi Foundation', '19th International Conference in Commemoration of Professor Marco Biagi', 'Collaboration with Local Scientific Committee: Work Beyond the Pandemic, 16–17 May 2022'],
+              ]
+              replace('const eventData = [', 'const eventData = [\n  ' + marker + '\n  ' + ',\n  '.join(json.dumps(r, ensure_ascii=False) for r in records) + ',\n')
+              replace('<option value="all">All years</option>', '<option value="all">All years</option>\n<option value="2027">2027</option>')
+              replace('<option value="all">All types</option>', '<option value="all">All types</option>\n<option value="Conference organization">Conference organization</option>')
+              replace('<div class="legend">', '<div class="legend">\n<span class="legend-item"><span class="dot" style="background:#a12743"></span> Organization</span>')
+              replace('"Workshop / invited seminar": "#408d67"', '"Workshop / invited seminar": "#408d67",\n  "Conference organization": "#a12743"')
+              replace('paper: d[8]\n}));', 'paper: d[8]\n})).sort((a,b) => b.year-a.year);')
+              replace('{ icon: markerIcon(event.type) }','{ icon: markerIcon(event.type), zIndexOffset: event.type === "Conference organization" ? 1000 : 0 }')
+              replace('<strong>Presentation:</strong>', '<strong>${event.type === "Conference organization" ? "Role:" : "Presentation:"}</strong>')
+              p.write_text(html, encoding='utf-8')
+          for p in Path('.').glob('*.html'):
+              if p.name == 'service.html':
+                  continue
+              before = p.read_text(encoding='utf-8')
+              after = re.sub(r'<a\b[^>]*\bhref=["\x27]service\.html["\x27][^>]*>\s*Service\s*</a>', '', before, flags=re.I)
+              after = after.replace('service.html#conference-organization', 'dissemination.html#conference-organization').replace('service.html#review-activity', 'research.html#review-activity').replace('service.html#scientific-dissemination', 'research.html#scientific-dissemination')
+              if before != after:
+                  p.write_text(after, encoding='utf-8')
+          # Keep the old URL functional without maintaining a separate Service page.
+          p = Path('service.html')
+          p.write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Academic activities</title><script>location.replace(location.hash === '#review-activity' || location.hash === '#scientific-dissemination' ? 'research.html'+location.hash : 'dissemination.html#conference-organization');</script></head><body><p><a href="dissemination.html#conference-organization">Conference organization</a> · <a href="research.html#review-activity">Review activity</a></p></body></html>\n''', encoding='utf-8')
+          PY
+      - name: Commit website changes
+        id: commit
+        run: |
+          git add -- '*.html'
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Integrate organized conferences into Outreach and retire Service'
+            git push origin HEAD:redesign-v2
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Download Overleaf project
+  sync-cv:
+    needs: update-site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.publish.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: redesign-v2
+      - name: Fetch Overleaf project and check revision
+        id: overleaf
         env:
           OVERLEAF_TOKEN: ${{ secrets.OVERLEAF_TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
         run: |
-          git -c credential.helper='!f() { echo username=git; echo "password=$OVERLEAF_TOKEN"; }; f' \
-            clone --depth 1 \
-            https://git@git.overleaf.com/636fb50e80966371f7f35657 \
-            overleaf-cv
-
+          set -euo pipefail
+          test -n "$OVERLEAF_TOKEN"
+          git -c credential.helper='!f() { echo username=git; echo "password=$OVERLEAF_TOKEN"; }; f' clone --depth 1 https://git@git.overleaf.com/636fb50e80966371f7f35657 "$RUNNER_TEMP/overleaf-cv"
+          revision=$(git -C "$RUNNER_TEMP/overleaf-cv" rev-parse HEAD)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          if [ -f cv/overleaf-revision.txt ] && [ -s cv/main.pdf ] && [ "$(cat cv/overleaf-revision.txt)" = "$revision" ]; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Install LaTeX
+        if: steps.overleaf.outputs.changed == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            latexmk \
-            texlive-latex-extra \
-            texlive-fonts-extra \
-            texlive-xetex \
-            texlive-lang-italian \
-            texlive-bibtex-extra \
-            biber
-
-      - name: Compile English CV
-        working-directory: overleaf-cv
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-extra texlive-xetex texlive-lang-italian texlive-bibtex-extra biber
+      - name: Compile only the English CV
+        if: steps.overleaf.outputs.changed == 'true'
         run: |
-          latexmk -pdf -interaction=nonstopmode \
-            -halt-on-error ENG.tex
-
-      - name: Update website CV
-        run: |
-          mkdir -p cv
-          cp overleaf-cv/ENG.pdf cv/main.pdf
-          cp overleaf-cv/ENG.tex cv/main.tex
-
-      - name: Commit and push updated CV
-        run: |
-          git config user.name "CV Sync Bot"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          git add cv/main.pdf cv/main.tex
-
-          if git diff --cached --quiet; then
-            echo "No CV changes detected."
-          else
-            git commit -m "Update English CV from Overleaf"
-            git push
+          set -euo pipefail
+          cd "$RUNNER_TEMP/overleaf-cv"
+          test -f ENG.tex
+          rm -f ENG.pdf
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('moderncvstylebanking.sty')
+          if p.exists():
+              s = p.read_text(encoding='utf-8')
+              old = r'\setlength{\quotewidth}{0pt}'
+              if old in s:
+                  s = s.replace(old, r'\ifdefined\quotewidth\else\newlength{\quotewidth}\fi'+'\n'+old, 1)
+                  p.write_text(s, encoding='utf-8')
+          PY
+          if ! latexmk -pdf -interaction=nonstopmode -halt-on-error -no-shell-escape ENG.tex; then
+            echo 'Trying the compatible legacy ModernCV files already used by the website.'
+            cp "$GITHUB_WORKSPACE"/cv/moderncv*.sty "$GITHUB_WORKSPACE"/cv/moderncv.cls "$GITHUB_WORKSPACE"/cv/tweaklist.sty ./
+            latexmk -C ENG.tex
+            latexmk -pdf -interaction=nonstopmode -halt-on-error -no-shell-escape ENG.tex
           fi
+          test -s ENG.pdf
+          test "$(head -c 5 ENG.pdf)" = '%PDF-'
+      - name: Commit verified English PDF only
+        id: publish
+        env:
+          REVISION: ${{ steps.overleaf.outputs.revision }}
+          CHANGED: ${{ steps.overleaf.outputs.changed }}
+        run: |
+          if [ "$CHANGED" != true ]; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/overleaf-cv/ENG.pdf" cv/main.pdf
+          printf '%s\n' "$REVISION" > cv/overleaf-revision.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cv/main.pdf cv/overleaf-revision.txt
+          git commit -m 'Sync English CV from Overleaf'
+          git push origin HEAD:redesign-v2
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+  rebuild-pages:
+    needs: [update-site, sync-cv]
+    if: always() && needs.update-site.result == 'success' && (needs.update-site.outputs.changed == 'true' || needs.sync-cv.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    steps:
+      - name: Request fresh GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
