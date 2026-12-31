@@ -1,0 +1,69 @@
+
+name: Sync English CV from Overleaf
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: overleaf-cv-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-cv:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout academic website
+        uses: actions/checkout@v4
+
+      - name: Download Overleaf project
+        env:
+          OVERLEAF_TOKEN: ${{ secrets.OVERLEAF_TOKEN }}
+        run: |
+          git -c credential.helper='!f() { echo username=git; echo "password=$OVERLEAF_TOKEN"; }; f' \
+            clone --depth 1 \
+            https://git@git.overleaf.com/636fb50e80966371f7f35657 \
+            overleaf-cv
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            latexmk \
+            texlive-latex-extra \
+            texlive-fonts-extra \
+            texlive-xetex \
+            texlive-lang-italian \
+            texlive-bibtex-extra \
+            biber
+
+      - name: Compile English CV
+        working-directory: overleaf-cv
+        run: |
+          latexmk -pdf -interaction=nonstopmode \
+            -halt-on-error ENG.tex
+
+      - name: Update website CV
+        run: |
+          mkdir -p cv
+          cp overleaf-cv/ENG.pdf cv/main.pdf
+          cp overleaf-cv/ENG.tex cv/main.tex
+
+      - name: Commit and push updated CV
+        run: |
+          git config user.name "CV Sync Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add cv/main.pdf cv/main.tex
+
+          if git diff --cached --quiet; then
+            echo "No CV changes detected."
+          else
+            git commit -m "Update English CV from Overleaf"
+            git push
+          fi
