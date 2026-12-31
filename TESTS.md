@@ -17,3 +17,12 @@
 - All nine content pages rendered at desktop 1440 × 900 and mobile 390 × 900; no overflow or JavaScript errors. Research category, code, year and text filtering; Lab year and text filtering; both year accordions; mobile navigation and outreach filters passed.
 - Link and fragment audit passed; 32 paper records, 11 journal figure panels and 8 repositories. Working papers have no figure panel, per request.
 - The PDF and LaTeX source, original assets, data and workflow files are preserved. Browser preview used local routes, not a live publication.
+
+# Verification — V5
+- All nine content pages rendered at 1440 × 900 and 390 × 900; no overflow or JavaScript errors. Research and Lab search, filters and year accordions, mobile navigation, and outreach filters passed.
+- Link and fragment audit passed. Public research list contains 29 selected records, 11 authentic journal figure panels and 8 replication repositories. The supplied CV source is separate from the selected website bibliography.
+- A decorative network animation is disabled by the prefers-reduced-motion setting and pauses offscreen.
+- The original GitHub Actions LaTeX workflow remains unchanged.
+- Verified Project accordion toggling, dashboard and course links; confirmed the network animates in normal mode and remains static with reduced-motion enabled.
+- All 11 journal figures loaded from authentic local fallbacks with external network blocked.
+- Compiled the full supplied LaTeX CV using Tectonic, corrected legacy font encoding and long DOI link typesetting, and visually inspected the 15-page PDF. New source and PDF are installed together in cv/.

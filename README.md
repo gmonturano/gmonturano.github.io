@@ -1,4 +1,4 @@
-# Gianluca Monturano — academic website V4
+# Gianluca Monturano — academic website V5
 
 Static GitHub Pages site in English. No application server, framework, dependencies or build step are needed to view the committed site.
 
@@ -7,10 +7,10 @@ From the extracted repository folder:
 ```bash
 python -m http.server 8000
 ```
-Open http://localhost:8000. The V4 can also be opened locally via index.html; the local HTTP server is recommended for all features.
+Open http://localhost:8000. The V5 can also be opened locally via index.html; the local HTTP server is recommended for all features.
 
 ## Publications & computational lab
-- Research contains all 32 research records from the original Research page, including 11 A-class articles, one scientific-journal article, two working papers, five chapters and 13 submitted/ongoing papers.
+- Research contains 29 selected records: 11 A-class articles, two working papers, three chapters and 13 submitted/ongoing papers. Three records were explicitly removed from the website in V5; the full supplied scientific CV is retained.
 - All 11 A-class article cards have at least one genuine source figure URL. The original FEEM working-paper figure is retained in the assets, but working papers are now displayed as a plain list as requested. Remote figures are loaded asynchronously as cards approach the viewport; known URLs are tried sequentially, with verified local fallback for each A-class article. Publisher failures are shown explicitly. No synthetic charts.
 - Computational Lab contains all eight original repositories, their associated publications, methods, descriptions and repository links. Metadata from the public GitHub API is shown when accessible; currently six repositories respond publicly, while two return 404 (possibly private or renamed). No invented metrics.
 - `data/publications.json` is the canonical publication/repository catalog. Edit it, preserving a unique stable id for each paper, and run `python scripts/render_catalog.py` to update the static Home statistics, Research and Lab HTML. No browser build process is needed.
@@ -28,3 +28,6 @@ The home page combines the full biography, profile photograph, contact details a
 
 ## V4 refinement
 Compact heading typography and home statistics; unframed profile logos. Journal figures have larger display panels. Research and Lab year groups are expandable and have year filters; working papers, edited volumes and ongoing research are compact lists. Projects, teaching and service have consistent section panels. CV roles sit beside the PDF viewer and include the user-provided CAPP affiliation (no start date assumed). The pre-existing PDF and LaTeX source are unchanged.
+
+## V5 refinement
+Shared branding includes PhD. Home contact information sits below the navigation band. Journal citations use a prominent journal name; the public research selection follows the requested order and exclusions. Computational Lab features an abstract animated network (not research data), a compact toolkit and the MUR-FRES Micro dashboard, with FEEM and dashboard links. Projects panels are expandable; teaching courses are integrated into the Courses section. The CV page matches the four career categories requested and uses the supplied LaTeX source, with the original build workflow retained. The source and rebuilt PDF are both in cv/.
