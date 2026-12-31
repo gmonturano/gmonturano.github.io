@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Gianluca Monturano — economics, empirical research and computational methods." name="description"/><title>Outreach | Gianluca Monturano</title><link href="styles.css" rel="stylesheet"/><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/></head><body class="page-dissemination"><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="frame nav-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span><span class="brand-name">Gianluca<br/>Monturano, PhD</span></a><button aria-controls="primary-nav" aria-expanded="false" class="nav-toggle" type="button">Menu <span>+</span></button><nav aria-label="Primary navigation" id="primary-nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="software.html">Computational Lab</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a aria-current="page" href="dissemination.html">Outreach</a><a href="service.html">Service</a><a href="cv.html">CV</a></nav></div></header><main id="content"><div class="frame page-intro"><h1>Outreach</h1><p>Conferences, invited seminars and scientific workshops by year and location.</p></div><div class="frame content-layout">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Gianluca Monturano — economics, empirical research and computational methods." name="description"/><title>Outreach | Gianluca Monturano</title><link href="styles.css" rel="stylesheet"/><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/></head><body class="page-dissemination"><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="frame nav-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span><span class="brand-name">Gianluca<br/>Monturano, PhD</span></a><button aria-controls="primary-nav" aria-expanded="false" class="nav-toggle" type="button">Menu <span>+</span></button><nav aria-label="Primary navigation" id="primary-nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="software.html">Computational Lab</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a aria-current="page" href="dissemination.html">Outreach</a><a href="cv.html">CV</a></nav></div></header><main id="content"><div class="frame page-intro"><h1>Outreach</h1><p>Conferences, invited seminars and scientific workshops by year and location.</p></div><div class="frame content-layout">
 <section class="dissemination-hero">
 </section>
 <div class="dissemination-grid">
@@ -10,6 +10,7 @@
 <label for="yearFilter">Year</label>
 <select id="yearFilter">
 <option value="all">All years</option>
+<option value="2027">2027</option>
 <option value="2026">2026</option>
 <option value="2025">2025</option>
 <option value="2024">2024</option>
@@ -19,12 +20,14 @@
 <label for="typeFilter">Type</label>
 <select id="typeFilter">
 <option value="all">All types</option>
+<option value="Conference organization">Conference organization</option>
 <option value="International conference">International conference</option>
 <option value="National conference">National conference</option>
 <option value="Workshop / invited seminar">Workshop / invited seminar</option>
 </select>
 </div>
 <div class="legend">
+<span class="legend-item"><span class="dot" style="background:#a12743"></span> Organization</span>
 <span class="legend-item">
 <span class="dot int"></span> International
         </span>
@@ -77,6 +80,13 @@
 */
 
 const eventData = [
+  // Organized conferences (map and annual filters)
+  [2027, "Conference organization", "Milan", "Italy", 45.4642, 9.19, "FEEM", "FRES-FEEM Conference — Una, sola, indivisibile?", "Scheduled: local organising committee and tentative session chair, The Geography of Inequality: Evidence and Policy, 26 January 2027"],
+  [2026, "Conference organization", "Cagliari", "Italy", 39.2238, 9.1217, "University of Cagliari", "67th Annual Scientific Meeting of the Italian Economic Association (SIE)", "Co-organizer and co-chair: Shocks and Inequalities in the Energy Transition: New Econometric Evidence Across Markets, Regions and Countries, 22–24 October 2026"],
+  [2026, "Conference organization", "Modena", "Italy", 44.6471, 10.9252, "University of Modena and Reggio Emilia", "XXXVIII Conference of the Italian Society of Public Economics (SIEP)", "Scientific Committee: Politica fiscale, rappresentanza e partecipazione politica, 10–11 September 2026"],
+  [2023, "Conference organization", "Modena", "Italy", 44.6471, 10.9252, "Marco Biagi Foundation", "XX International Conference in Commemoration of Professor Marco Biagi", "Collaboration with Local Scientific Committee on Call for Papers: The Green Transition and the Quality of Work, 16–17 March 2023"],
+  [2022, "Conference organization", "Modena", "Italy", 44.6471, 10.9252, "Marco Biagi Foundation", "19th International Conference in Commemoration of Professor Marco Biagi", "Collaboration with Local Scientific Committee: Work Beyond the Pandemic, 16–17 May 2022"],
+
 
   // ======================================================
   // 2026: NEW CONFERENCES AND INVITED SEMINAR
@@ -652,12 +662,13 @@ const events = eventData.map(d => ({
   venue: d[6],
   title: d[7],
   paper: d[8]
-}));
+})).sort((a,b) => b.year-a.year);
 
 const colors = {
   "International conference": "#244be8",
   "National conference": "#e88229",
-  "Workshop / invited seminar": "#408d67"
+  "Workshop / invited seminar": "#408d67",
+  "Conference organization": "#a12743"
 };
 
 // ======================================================
@@ -749,7 +760,7 @@ function render() {
   if (map) filtered.forEach((event, index) => {
     const marker = L.marker(
       [event.lat, event.lon],
-      { icon: markerIcon(event.type) }
+      { icon: markerIcon(event.type), zIndexOffset: event.type === "Conference organization" ? 1000 : 0 }
     );
 
     marker.bindPopup(`
@@ -771,7 +782,7 @@ function render() {
       </div>
 
       <div class="popup-paper">
-        <strong>Presentation:</strong>
+        <strong>${event.type === "Conference organization" ? "Role:" : "Presentation:"}</strong>
         ${escapeHtml(event.paper)}
       </div>
     `);
