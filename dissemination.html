@@ -1,69 +1,66 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Gianluca Monturano — economics, empirical research and computational methods."><title>Outreach | Gianluca Monturano</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body class="page-dissemination"><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="frame nav-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span><span class="brand-name">Gianluca<br>Monturano, PhD</span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu <span>+</span></button><nav id="primary-nav" aria-label="Primary navigation"><a href="index.html">About</a><a href="research.html">Research</a><a href="software.html">Computational Lab</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="dissemination.html" aria-current="page">Outreach</a><a href="service.html">Service</a><a href="cv.html">CV</a></nav></div></header><main id="content"><div class="frame page-intro "><h1>Outreach</h1><p>Conferences, invited seminars and scientific workshops by year and location.</p></div><div class="frame content-layout">
 
-  <section class="dissemination-hero">
-    
-    
-  </section>
-
-  <div class="dissemination-grid">
-
-    <div id="map" aria-label="Map of dissemination activities"><p class="map-fallback">Map loading…</p></div>
-
-    <aside class="map-panel">
-
-      <div class="filters">
-        <label for="yearFilter">Year</label>
-        <select id="yearFilter">
-          <option value="all">All years</option>
-          <option value="2026">2026</option>
-          <option value="2025">2025</option>
-          <option value="2024">2024</option>
-          <option value="2023">2023</option>
-          <option value="2022">2022</option>
-        </select>
-
-        <label for="typeFilter">Type</label>
-        <select id="typeFilter">
-          <option value="all">All types</option>
-          <option value="International conference">International conference</option>
-          <option value="National conference">National conference</option>
-          <option value="Workshop / invited seminar">Workshop / invited seminar</option>
-        </select>
-      </div>
-
-      <div class="legend">
-        <span class="legend-item">
-          <span class="dot int"></span> International
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Gianluca Monturano — economics, empirical research and computational methods." name="description"/><title>Outreach | Gianluca Monturano</title><link href="styles.css" rel="stylesheet"/><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/></head><body class="page-dissemination"><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="frame nav-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span><span class="brand-name">Gianluca<br/>Monturano, PhD</span></a><button aria-controls="primary-nav" aria-expanded="false" class="nav-toggle" type="button">Menu <span>+</span></button><nav aria-label="Primary navigation" id="primary-nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="software.html">Computational Lab</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a aria-current="page" href="dissemination.html">Outreach</a><a href="service.html">Service</a><a href="cv.html">CV</a></nav></div></header><main id="content"><div class="frame page-intro"><h1>Outreach</h1><p>Conferences, invited seminars and scientific workshops by year and location.</p></div><div class="frame content-layout">
+<section class="dissemination-hero">
+</section>
+<div class="dissemination-grid">
+<div aria-label="Map of dissemination activities" id="map"><p class="map-fallback">Map loading…</p></div>
+<aside class="map-panel">
+<div class="filters">
+<label for="yearFilter">Year</label>
+<select id="yearFilter">
+<option value="all">All years</option>
+<option value="2026">2026</option>
+<option value="2025">2025</option>
+<option value="2024">2024</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+</select>
+<label for="typeFilter">Type</label>
+<select id="typeFilter">
+<option value="all">All types</option>
+<option value="International conference">International conference</option>
+<option value="National conference">National conference</option>
+<option value="Workshop / invited seminar">Workshop / invited seminar</option>
+</select>
+</div>
+<div class="legend">
+<span class="legend-item">
+<span class="dot int"></span> International
         </span>
-        <span class="legend-item">
-          <span class="dot nat"></span> National
+<span class="legend-item">
+<span class="dot nat"></span> National
         </span>
-        <span class="legend-item">
-          <span class="dot work"></span> Workshop / seminar
+<span class="legend-item">
+<span class="dot work"></span> Workshop / seminar
         </span>
-      </div>
-
-      <div class="stats">
-        <div class="stat">
-          <strong id="totalCount">0</strong>
-          <span>events</span>
-        </div>
-        <div class="stat">
-          <strong id="cityCount">0</strong>
-          <span>cities</span>
-        </div>
-        <div class="stat">
-          <strong id="countryCount">0</strong>
-          <span>countries</span>
-        </div>
-      </div>
-
-      <div id="eventList" class="event-list"></div>
-
-    </aside>
-  </div>
-</div></main><footer><div class="frame footer-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span> Gianluca Monturano, PhD</a><div><a href="mailto:gianluca.monturano@unipegaso.it">Contact</a><a href="https://github.com/gmonturano">GitHub ↗</a><a href="cv.html">CV ↗</a></div><small>© Gianluca Monturano</small></div></footer><script src="script.js" defer></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+</div>
+<div class="stats">
+<div class="stat">
+<strong id="totalCount">0</strong>
+<span>events</span>
+</div>
+<div class="stat">
+<strong id="cityCount">0</strong>
+<span>cities</span>
+</div>
+<div class="stat">
+<strong id="countryCount">0</strong>
+<span>countries</span>
+</div>
+</div>
+<div class="event-list" id="eventList"></div>
+</aside>
+</div>
+<section class="highlight-section content-panel"><h2 id="conference-organization">Conference organization and organized sessions</h2>
+<ul class="pubs"><li><strong>2027 (scheduled).</strong> Member of the Local Organising Committee of the FRES-FEEM Conference, <em>Una, sola, indivisibile? Le tante Italie tra disuguaglianze territoriali, resilienza e politiche place-based</em>, FEEM, Milan, 26 January 2027. Scheduled chair of the session <em>The Geography of Inequality: Evidence and Policy</em> (tentative programme).</li>
+<li><strong>2026.</strong> Co-organizer and co-chair of the organized session <em>“Shocks and Inequalities in the Energy Transition: New Econometric Evidence Across Markets, Regions and Countries”</em>, 67th Annual Scientific Meeting of the Italian Economic Association (SIE), University of Cagliari, 22–24 October 2026.</li>
+<li><strong>2025.</strong> Member of the <strong>Scientific Committee</strong> of the XXXVIII Conference of the Italian Society of Public Economics (SIEP), <em>“Politica fiscale, rappresentanza e partecipazione politica”</em>, Department of Economics, University of Modena and Reggio Emilia, Modena, 10–11 September 2026.</li>
+<li><strong>2025.</strong> Member of the local organizing committee of the XXIII Scientific Meeting of the Italian Society of Transport and Logistics Economics (SIET), <em>“Resilience, Innovation and Behaviour Change in Transport”</em>.</li>
+<li><strong>2023.</strong> Collaboration with the Local Scientific Committee for the preparation of the Call for Papers of the XX International Conference in Commemoration of Professor Marco Biagi, <em>“The Green Transition and the Quality of Work: Linkages, Implications and Perspectives”</em>, Marco Biagi Foundation, University of Modena and Reggio Emilia, 16–17 March 2023.</li>
+<li><strong>2022.</strong> Collaboration with the Local Scientific Committee for the organization of the 19th International Conference in Commemoration of Professor Marco Biagi, <em>“Work Beyond the Pandemic: Towards a Human-Centered Recovery”</em>, Marco Biagi Foundation, University of Modena and Reggio Emilia, 16–17 May 2022.</li>
+</ul>
+</section></div></main><footer><div class="frame footer-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span> Gianluca Monturano, PhD</a><div><a href="mailto:gianluca.monturano@unipegaso.it">Contact</a><a href="https://github.com/gmonturano">GitHub ↗</a><a href="cv.html">CV ↗</a></div><small>© Gianluca Monturano</small></div></footer><script defer="" src="script.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 /*
  Event format:
  [
