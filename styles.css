@@ -292,3 +292,22 @@ body:not(.page-software) :is(.highlight-section,.compact-publication-section,.pr
 
 /* Final optical balance for the long academic biography. */
 @media(min-width:761px){.hero-copy h1{font-size:clamp(31px,3.15vw,40px);margin-bottom:26px}.home-bio{font:16.5px/1.68 var(--serif);max-width:90ch}.home-bio p+p{margin-top:13px}}
+
+/* Compact navigation restored; keep the familiar horizontal links on desktop/tablet. */
+.nav-inner{height:68px;gap:16px}
+#primary-nav{font-family:Inter,"Helvetica Neue",Arial,sans-serif;gap:clamp(12px,1.55vw,24px)}
+#primary-nav a{font-size:12px;font-weight:600;letter-spacing:0;padding:22px 0}
+#primary-nav a[aria-current=page]:after{bottom:13px}
+@media(min-width:761px){
+ .nav-toggle{display:none}
+ .nav-inner{flex-wrap:nowrap}
+ #primary-nav,#primary-nav.open{display:flex;position:static;align-items:center;gap:clamp(12px,1.55vw,24px);padding:0;border:0;box-shadow:none;background:transparent}
+ .page-software #primary-nav{background:transparent}
+ #primary-nav a{white-space:nowrap;padding:22px 0;font-size:12px}
+ .hero-copy h1{font-size:clamp(30px,3.15vw,40px);margin-bottom:24px}
+ .home-bio{font:16px/1.65 var(--serif);max-width:94ch}
+ .home-bio p+p{margin-top:12px}
+ .home-hero{padding-top:36px;padding-bottom:32px}
+}
+@media(min-width:761px) and (max-width:1100px){.brand-name{display:none}#primary-nav,#primary-nav.open{gap:13px}#primary-nav a{font-size:11.5px}}
+@media(max-width:760px){.nav-inner{height:65px}.nav-toggle{font-size:12px;padding:7px 11px}#primary-nav{top:64px;gap:0 15px;padding:12px 18px;box-shadow:none}#primary-nav a{font-size:13px;padding:12px 0}.home-bio{font-size:16px;line-height:1.65}.home-bio p+p{margin-top:12px}}
