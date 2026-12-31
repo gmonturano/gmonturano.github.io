@@ -1,4 +1,4 @@
-# Gianluca Monturano — academic website V5
+# Gianluca Monturano — academic website V6
 
 Static GitHub Pages site in English. No application server, framework, dependencies or build step are needed to view the committed site.
 
@@ -7,7 +7,7 @@ From the extracted repository folder:
 ```bash
 python -m http.server 8000
 ```
-Open http://localhost:8000. The V5 can also be opened locally via index.html; the local HTTP server is recommended for all features.
+Open http://localhost:8000. The V6 can also be opened locally via index.html; the local HTTP server is recommended for all features.
 
 ## Publications & computational lab
 - Research contains 29 selected records: 11 A-class articles, two working papers, three chapters and 13 submitted/ongoing papers. Three records were explicitly removed from the website in V5; the full supplied scientific CV is retained.
@@ -31,3 +31,6 @@ Compact heading typography and home statistics; unframed profile logos. Journal 
 
 ## V5 refinement
 Shared branding includes PhD. Home contact information sits below the navigation band. Journal citations use a prominent journal name; the public research selection follows the requested order and exclusions. Computational Lab features an abstract animated network (not research data), a compact toolkit and the MUR-FRES Micro dashboard, with FEEM and dashboard links. Projects panels are expandable; teaching courses are integrated into the Courses section. The CV page matches the four career categories requested and uses the supplied LaTeX source, with the original build workflow retained. The source and rebuilt PDF are both in cv/.
+
+## V6 refinement
+Email addresses and academic profile icons are beneath the portrait, with the department address beneath the home footer. The black shortcuts bar contains only three navigation links. Publication titles use blue and journal names wine red. The dashboard archive has a separate expandable 2026 group based on the documented data-access year. A shared reading-progress indicator and optional interactive career chronology on the CV page add navigational detail while preserving the original files and content.

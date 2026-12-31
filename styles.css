@@ -187,3 +187,54 @@
 @media(prefers-reduced-motion:reduce){.lab-network{opacity:.55}}
 .lab-network{height:170px;opacity:.92}
 @media(max-width:760px){.lab-network{height:180px}.lab-toolkit .tool-grid article:last-child{grid-column:span 2}}
+
+/* V6 — restrained spatial identity and publication colour hierarchy */
+.home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-shortcuts>a.band-action{padding-block:10px}
+.home-profile .profile-contact{padding:17px 0 0;border-top:0;scroll-margin-top:110px}
+.profile-contact h2{color:var(--ink);font-size:18px;font-weight:650;margin:0 0 9px}
+.profile-contact .email-line{font-size:13px;margin:0;gap:4px}
+.profile-contact .social-row{margin-top:15px;gap:7px;flex-wrap:wrap}
+.page-index footer{margin-top:30px}
+.footer-department{font:12px/1.6 var(--sans);color:var(--muted);max-width:var(--max);padding:0 0 24px;margin-top:-12px}
+.footer-department a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.footer-department a:hover{color:var(--blue)}
+/* Titles communicate access; warm wine red identifies journals, consistently. */
+.page-research .bibliography-entry .paper-title-link,.page-research .plain-paper .paper-title-link,.page-research .plain-paper .paper-title{color:#2348c8;font-weight:650}
+.page-research .bibliography-entry .paper-title-link:hover,.page-research .plain-paper .paper-title-link:hover{color:#132e96;text-decoration:underline;text-underline-offset:3px}
+.page-research .bibliography-entry .journal,.page-research .compact-publication-section .plain-paper .journal{color:#a12743;font-weight:700;font-style:italic}
+.page-research .bibliography-entry .journal{font-size:20px}
+.dashboard-year-group .year-heading{color:#d9e0ff;background:#1b1f2c;border-color:#3e4660;border-left-color:#91a5ff;font:650 17px/1.3 var(--sans)}
+.dashboard-year-group{margin-bottom:20px}.dashboard-year-list{display:grid;gap:12px}
+/* Shared scroll progress: a quiet, functional line beneath each page's masthead. */
+.reading-track{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;overflow:hidden}
+.reading-progress{display:block;width:100%;height:100%;background:linear-gradient(90deg,#2348eb,#7b75d9,#46aeb1);transform:scaleX(0);transform-origin:left center}
+.page-software .reading-progress{background:linear-gradient(90deg,#91a5ff,#72e1d5,#eeb279)}
+nav a{transition:color .18s ease}
+nav a:hover{color:var(--blue)}
+/* Academic time line: year stations use the real career data in the CV. */
+.career-trajectory{margin:28px 0 30px;padding:20px 24px 23px;border:1px solid var(--line);border-top:3px solid var(--blue);background:#fff;min-width:0}
+.trajectory-header{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:20px}
+.trajectory-header h2{font-size:21px;letter-spacing:-.025em;line-height:1.3;color:var(--ink)}
+.trajectory-header p{font-size:12px;color:var(--muted);margin:0}
+.trajectory-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;gap:6px}
+.trajectory-scale::before{content:"";position:absolute;top:11px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,#90a9e8,#5a72d5,#8b5aa0,#2348eb)}
+.trajectory-year{position:relative;display:grid;justify-items:center;gap:4px;padding:0 5px 12px;border:0;background:transparent;color:var(--muted);text-align:center;min-width:0}
+.trajectory-node{width:24px;height:24px;border:2px solid #90a9e8;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1;transition:box-shadow .16s,background .16s}
+.trajectory-node::after{content:"";width:8px;height:8px;border-radius:50%;background:#90a9e8}
+.trajectory-year:nth-child(2) .trajectory-node{border-color:#5a72d5}.trajectory-year:nth-child(2) .trajectory-node::after{background:#5a72d5}
+.trajectory-year:nth-child(3) .trajectory-node{border-color:#8b5aa0}.trajectory-year:nth-child(3) .trajectory-node::after{background:#8b5aa0}
+.trajectory-year:nth-child(4) .trajectory-node{border-color:#2348eb}.trajectory-year:nth-child(4) .trajectory-node::after{background:#2348eb}
+.trajectory-year strong{font:700 15px var(--mono);letter-spacing:-.03em;color:var(--ink)}
+.trajectory-year small{font-size:11px;line-height:1.3}
+.trajectory-year[aria-pressed=true] .trajectory-node,.trajectory-year:hover .trajectory-node{box-shadow:0 0 0 4px #2348eb15;background:#edf1ff}
+.trajectory-year[aria-pressed=true] strong,.trajectory-year[aria-pressed=true] small{color:var(--blue)}
+.trajectory-panels{border-top:1px solid var(--line);padding-top:13px}
+.trajectory-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+.trajectory-panel p{margin:0;min-width:0;font:13px/1.5 var(--sans);border-left:2px solid #dfe5ff;padding-left:9px}
+.trajectory-panel a{font-weight:650;color:var(--blue);display:block}.trajectory-panel a:hover{text-decoration:underline}
+.trajectory-panel p span{color:var(--muted);font-size:12px;display:block;margin-top:3px}
+@media(min-width:761px){.trajectory-panel{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+@media(max-width:760px){.home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.home-shortcuts>a.band-action{font-size:12px;padding:6px 8px;align-items:start;gap:4px;border-right:1px solid #44454a}.home-shortcuts>a.band-action:last-child{padding-left:8px}.home-shortcuts>a.band-action span{font-size:11px}.home-profile .profile-contact{padding-top:8px}.home-profile .profile-contact h2{margin-top:0}.footer-department{margin-top:0;padding-bottom:20px;font-size:11px}.page-research .bibliography-entry .journal{font-size:17px}.career-trajectory{padding:16px;margin:22px 0}.trajectory-header{display:block}.trajectory-header p{margin-top:5px}.trajectory-panel{grid-template-columns:1fr 1fr}.trajectory-year small{font-size:10px}.trajectory-year strong{font-size:14px}.trajectory-node{width:21px;height:21px}.trajectory-scale::before{top:10px}}
+@media(max-width:380px){.home-shortcuts>a.band-action{font-size:11px}.trajectory-year small{display:none}.trajectory-panel{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reading-progress,.trajectory-node,nav a{transition:none!important}}

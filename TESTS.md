@@ -26,3 +26,8 @@
 - Verified Project accordion toggling, dashboard and course links; confirmed the network animates in normal mode and remains static with reduced-motion enabled.
 - All 11 journal figures loaded from authentic local fallbacks with external network blocked.
 - Compiled the full supplied LaTeX CV using Tectonic, corrected legacy font encoding and long DOI link typesetting, and visually inspected the 15-page PDF. New source and PDF are installed together in cv/.
+
+# Verification — V6
+- Nine content pages rendered at desktop 1440 × 900 and mobile 390 × 900 without overflow, broken displayed images or JavaScript errors. Existing publication, repository and outreach filtering tests passed.
+- Checked all local links and fragments, three home shortcuts, contact placement, 29 selected research records, 11 authentic figure panels, 8 repositories and unchanged CV LaTeX/PDF.
+- Verified independent dashboard accordion, career year and keyboard selection, role links and page reading-progress behavior.
