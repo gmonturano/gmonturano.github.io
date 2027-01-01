@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Gianluca Monturano — economics, empirical research and computational methods." name="description"/><title>Outreach | Gianluca Monturano</title><link href="styles.css" rel="stylesheet"/><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/></head><body class="page-dissemination"><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="frame nav-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span><span class="brand-name">Gianluca<br/>Monturano, PhD</span></a><button aria-controls="primary-nav" aria-expanded="false" class="nav-toggle" type="button">Menu <span>+</span></button><nav aria-label="Primary navigation" id="primary-nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="software.html">Computational Lab</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a aria-current="page" href="dissemination.html">Outreach</a><a href="cv.html">CV</a></nav></div></header><main id="content"><div class="frame page-intro"><h1>Outreach</h1><p>Conferences, invited seminars and scientific workshops by year and location.</p></div><div class="frame content-layout">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Gianluca Monturano — economics, empirical research and computational methods." name="description"/><title>Outreach | Gianluca Monturano</title><link href="styles.css" rel="stylesheet"/><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/></head><body class="page-dissemination"><a class="skip" href="#content">Skip to content</a><header class="masthead"><div class="frame nav-inner"><a class="wordmark" href="index.html"><span class="mark">gm</span><span class="brand-name">Gianluca<br/>Monturano, PhD</span></a><button aria-controls="primary-nav" aria-expanded="false" class="nav-toggle" type="button">Menu <span>+</span></button><nav aria-label="Primary navigation" id="primary-nav"><a href="index.html">About</a><a href="research.html">Research</a><a href="software.html">Computational Lab</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a aria-current="page" href="dissemination.html">Outreach</a><a href="cv.html">CV</a></nav></div></header><main id="content"><div class="frame page-intro"><h1>Outreach</h1><p>Conferences, invited seminars, scientific workshops and advanced training by year and location.</p></div><div class="frame content-layout">
 <section class="dissemination-hero">
 </section>
 <div class="dissemination-grid">
@@ -24,6 +24,7 @@
 <option value="International conference">International conference</option>
 <option value="National conference">National conference</option>
 <option value="Workshop / invited seminar">Workshop / invited seminar</option>
+<option value="Training / summer school">Training &amp; summer schools</option>
 </select>
 </div>
 <div class="legend">
@@ -37,6 +38,7 @@
 <span class="legend-item">
 <span class="dot work"></span> Workshop / seminar
         </span>
+<span class="legend-item"><span class="dot" style="background:#8053bc"></span> Training / summer school</span>
 </div>
 <div class="stats">
 <div class="stat">
@@ -86,6 +88,18 @@
 */
 
 const eventData = [
+  // TRAINING AND SUMMER SCHOOLS
+  [2025,"Training / summer school","","",null,null,"PRStats","Spatial and Spatio-Temporal Modelling using R-INLA (SSTM02)","Specialist course · September 2025 · online (provider format)."],
+  [2025,"Training / summer school","Monopoli","Italy",40.9525,17.2986,"XXVII Annual Scientific Conference of SIET","Crash Course on Transport Policy Evaluation","September 2025."],
+  [2024,"Training / summer school","Brussels","Belgium",50.8503,4.3517,"Solvay Brussels School of Economics and Management, Université libre de Bruxelles","Difference-in-Differences for Simple and Complex Natural Experiments","ECARES PhD Lecture Series · Xavier D’Haultfoeuille (CREST-ENSAE) · 18–19 January 2024."],
+  [2023,"Training / summer school","Ventotene","Italy",40.7952,13.43,"Sapienza University of Rome","Summer School in Health Economics and Econometrics","Summer school attended."],
+  [2023,"Training / summer school","Rome","Italy",41.9028,12.4964,"Department of Economics, Roma Tre University","Summer School in Economic Policy and Welfare in a Context of High Inflation","3–6 July 2023 · Presentation: The Impact of Italy’s Strategy for Inner Areas on Depopulation and Industrial Growth."],
+  [2023,"Training / summer school","Rome","Italy",41.9028,12.4964,"IRCrES, CNR","RISIS Data Science Winter School","Tools and methods for analysing complex Science, Technology and Innovation (STI) systems."],
+  [2022,"Training / summer school","Ventotene","Italy",40.7952,13.43,"European PhD in Socio-Economic and Statistical Studies, Sapienza University of Rome","Machine Learning for Economists","Course taught by Professor Giuliano Resce."],
+  [2022,"Training / summer school","Rome","Italy",41.9028,12.4964,"Rossi Doria Research Centre, Roma Tre University","Impact Evaluation of Public Policies: Concepts, Methods, Applications","Specialist training school · 19–23 September 2022."],
+  [2022,"Training / summer school","Łódź","Poland",51.7592,19.456,"University of Łódź","Summer School in Social Research Methods","Scholarship funded by European Funds Knowledge Education Development and the National Agency for Academic Exchange."],
+  [2022,"Training / summer school","Rome","Italy",41.9028,12.4964,"Department of Economics, Roma Tre University","Summer School in Labour and Welfare in the Post-COVID-19 Era","4–8 July 2022."],
+
   // Organized conferences (map and annual filters)
   [2025, "Conference organization", "Monopoli", "Italy", 40.9525, 17.2986, "Monopoli", "XXIII Scientific Meeting of the Italian Society of Transport and Logistics Economics (SIET)", "Member of the local organizing committee: Resilience, Innovation and Behaviour Change in Transport. Year as previously listed; Monopoli, Italy."],
   [2027, "Conference organization", "Milan", "Italy", 45.4642, 9.19, "FEEM", "FRES-FEEM Conference — Una, sola, indivisibile?", "Scheduled: local organising committee and tentative session chair, The Geography of Inequality: Evidence and Policy, 26 January 2027"],
@@ -620,17 +634,6 @@ const eventData = [
     "Analyzing Accessibility to Citizenship Services: A Network Analysis and Machine Learning Approach"
   ],
 
-  [
-    2023,
-    "Workshop / invited seminar",
-    "Rome",
-    "Italy",
-    41.9028,
-    12.4964,
-    "Roma Tre University",
-    "Summer School in Economic policy and welfare in a context of high inflation",
-    "The Impact of Italy’s Strategy for Inner Areas on Depopulation and Industrial Growth"
-  ],
 
   [
     2023,
@@ -675,7 +678,8 @@ const colors = {
   "International conference": "#244be8",
   "National conference": "#e88229",
   "Workshop / invited seminar": "#408d67",
-  "Conference organization": "#a12743"
+  "Conference organization": "#a12743",
+  "Training / summer school": "#8053bc"
 };
 
 // ======================================================
@@ -790,7 +794,7 @@ function render() {
       </div>
 
       <div class="popup-paper">
-        <strong>${event.type === "Conference organization" ? "Role:" : "Presentation:"}</strong>
+        <strong>${event.type === "Conference organization" ? "Role:" : event.type === "Training / summer school" ? "Training:" : "Presentation:"}</strong>
         ${escapeHtml(event.paper)}
       </div>
     `);
@@ -824,7 +828,7 @@ function render() {
       <div class="event-meta">
         ${event.year} ·
         ${escapeHtml(event.type)} ·
-        ${event.city ? escapeHtml(event.city) + ", " + escapeHtml(event.country) : "Location to be confirmed"}
+        ${event.city ? escapeHtml(event.city) + ", " + escapeHtml(event.country) : event.type === "Training / summer school" ? "Online" : "Location to be confirmed"}
       </div>
 
       <div class="event-title">
