@@ -23,7 +23,8 @@
 <option value="Conference organization">Conference organization</option>
 <option value="International conference">International conference</option>
 <option value="National conference">National conference</option>
-<option value="Workshop / invited seminar">Workshop / invited seminar</option>
+<option value="Workshop">Workshops</option>
+<option value="Invited seminar">Invited seminars</option>
 <option value="Training / summer school">Training &amp; summer schools</option>
 </select>
 </div>
@@ -36,8 +37,9 @@
 <span class="dot nat"></span> National
         </span>
 <span class="legend-item">
-<span class="dot work"></span> Workshop / seminar
+<span class="dot work"></span> Workshops
         </span>
+<span class="legend-item"><span class="dot" style="background:#08a5b7"></span> Invited seminars</span>
 <span class="legend-item"><span class="dot" style="background:#8053bc"></span> Training / summer school</span>
 </div>
 <div class="stats">
@@ -88,6 +90,11 @@
 */
 
 const eventData = [
+  // INVITED LECTURES AND SEMINARS
+  [2024,"Invited seminar","Padua","Italy",45.4064,11.8768,"University of Padua","Big Data Analytics and Real-Time Big Data Processing","Lecturer, MTDS Master’s Programme in Data Science and Data Management · 15–16 May 2024"],
+  [2023,"Invited seminar","Turin","Italy",45.0703,7.6869,"University of Turin, Department of Management","Introduction to R. Application and Manipulation","Invited seminar for Business Intelligence and Management Information Systems · 8 May 2023"],
+  [2023,"Invited seminar","Enna","Italy",37.5675,14.279,"University of Enna “Kore”, Department of Management","Accrescere la resilienza dei sistemi economici locali: la Strategia Nazionale per le Aree Interne","Invited seminar for Economics of Local Development · 30 March 2023"],
+
   // TRAINING AND SUMMER SCHOOLS
   [2025,"Training / summer school","","",null,null,"PRStats","Spatial and Spatio-Temporal Modelling using R-INLA (SSTM02)","Specialist course · September 2025 · online (provider format)."],
   [2025,"Training / summer school","Monopoli","Italy",40.9525,17.2986,"XXVII Annual Scientific Conference of SIET","Crash Course on Transport Policy Evaluation","September 2025."],
@@ -115,7 +122,7 @@ const eventData = [
 
   [
     2026,
-    "Workshop / invited seminar",
+    "Invited seminar",
     "Rome",
     "Italy",
     41.9028,
@@ -540,7 +547,7 @@ const eventData = [
 
   [
     2026,
-    "Workshop / invited seminar",
+    "Workshop",
     "Foggia",
     "Italy",
     41.4622,
@@ -552,7 +559,7 @@ const eventData = [
 
   [
     2025,
-    "Workshop / invited seminar",
+    "Workshop",
     "Bari",
     "Italy",
     41.1171,
@@ -564,7 +571,7 @@ const eventData = [
 
   [
     2025,
-    "Workshop / invited seminar",
+    "Workshop",
     "Venice",
     "Italy",
     45.4408,
@@ -576,7 +583,7 @@ const eventData = [
 
   [
     2025,
-    "Workshop / invited seminar",
+    "Workshop",
     "Naples",
     "Italy",
     40.8518,
@@ -588,7 +595,7 @@ const eventData = [
 
   [
     2025,
-    "Workshop / invited seminar",
+    "Workshop",
     "Bari",
     "Italy",
     41.1171,
@@ -600,7 +607,7 @@ const eventData = [
 
   [
     2025,
-    "Workshop / invited seminar",
+    "Workshop",
     "Castel del Giudice",
     "Italy",
     41.8547,
@@ -612,7 +619,7 @@ const eventData = [
 
   [
     2025,
-    "Workshop / invited seminar",
+    "Workshop",
     "Bari",
     "Italy",
     41.1171,
@@ -624,7 +631,7 @@ const eventData = [
 
   [
     2024,
-    "Workshop / invited seminar",
+    "Workshop",
     "Naples",
     "Italy",
     40.8518,
@@ -637,7 +644,7 @@ const eventData = [
 
   [
     2023,
-    "Workshop / invited seminar",
+    "Invited seminar",
     "Modena",
     "Italy",
     44.6471,
@@ -649,7 +656,7 @@ const eventData = [
 
   [
     2022,
-    "Workshop / invited seminar",
+    "Workshop",
     "Modena",
     "Italy",
     44.6471,
@@ -677,7 +684,8 @@ const events = eventData.map(d => ({
 const colors = {
   "International conference": "#244be8",
   "National conference": "#e88229",
-  "Workshop / invited seminar": "#408d67",
+  "Workshop": "#408d67",
+  "Invited seminar": "#08a5b7",
   "Conference organization": "#a12743",
   "Training / summer school": "#8053bc"
 };
